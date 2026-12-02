@@ -1,4 +1,9 @@
 FHEM haus-automatisierung.com custom theme last changes:
+2026-12-02 - 2.20.0-dev11
+- Mobiles Hamburger-Menue bis 798px, standardmaessig geschlossen
+- Bestehende Raumgruppen bleiben bedienbar; Desktop-Navigation unveraendert
+- Eingabeleiste an Menuebutton angepasst; CSS und SCSS synchron
+
 2026-12-02 - 2.20.0-dev10
 - Mobiles Grundlayout bis 798px: Navigation im Seitenfluss, Inhaltsbereich und Eingabeleiste auf verfuegbare Breite angepasst
 - Viewport-Metadaten bei Bedarf ergaenzt; Browser-Zoom bleibt moeglich

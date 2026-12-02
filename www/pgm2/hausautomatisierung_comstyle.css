@@ -399,7 +399,7 @@ svg:not([fill]):not(.jssvg) { fill: #676f7a; }
     }
 }
 
-/* Keep navigation accessible in the normal flow until the mobile menu is added. */
+/* Mobile navigation in the normal page flow. */
 @media (max-width: 798px) {
     #menuScrollArea {
         width: auto;
@@ -420,5 +420,36 @@ svg:not([fill]):not(.jssvg) { fill: #676f7a; }
 @media (max-width: 798px) {
     #right {
         right: auto !important;
+    }
+}
+
+#haMenuToggle {
+    display: none;
+}
+
+@media (max-width: 798px) {
+    body.ha-mobile-menu #haMenuToggle {
+        display: inline-block;
+        box-sizing: border-box;
+        width: 30px;
+        height: 24px;
+        margin: 0 6px 0 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #676f7a;
+        font-size: 22px;
+        line-height: 24px;
+        vertical-align: middle;
+        cursor: pointer;
+    }
+
+    body.ha-mobile-menu #haMenuToggle.ha-menu-standalone {
+        margin: 0 10px 10px;
+        background: #fff;
+    }
+
+    body.ha-mobile-menu:not(.ha-menu-open) #menu {
+        display: none;
     }
 }

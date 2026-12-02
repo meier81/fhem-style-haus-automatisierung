@@ -19,7 +19,7 @@ function getClock() {
 
 jQuery(document).ready(function ($) {
 
-    var themeVersion = '2.20.0-dev10';
+    var themeVersion = '2.20.0-dev11';
 
     // Use the device viewport without disabling browser zoom.
     if (!$('meta[name="viewport"]').length) {
@@ -88,6 +88,45 @@ jQuery(document).ready(function ($) {
     $('button.dist').css({width: '50px', height: '50px', margin: '5px', padding: '0'});
     $('button.dist > *').css({maxWidth: '40px', maxHeight: '40px', display: 'block', margin: '0px auto'});
 
+
+    // Mobile navigation; keep the existing room tree and desktop layout.
+    var mobileMenu = window.matchMedia('(max-width: 798px)');
+    var menu = $('#menu');
+    var menuButton = $();
+    if (menu.length && !$('body').hasClass('dashboard_fullsize')) {
+        menuButton = $('<button type="button" id="haMenuToggle" aria-controls="menu" aria-expanded="false" aria-label="Menü öffnen">&#9776;</button>');
+        if ($('#hdr .maininput').length) {
+            menuButton.prependTo('#hdr');
+        } else {
+            menuButton.insertBefore(menu).addClass('ha-menu-standalone');
+        }
+        function setMenuOpen(open) {
+            $('body').toggleClass('ha-menu-open', open);
+            menuButton.attr('aria-expanded', String(open)).attr('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+        }
+        function syncMobileMenu() {
+            $('body').toggleClass('ha-mobile-menu', mobileMenu.matches);
+            setMenuOpen(false);
+        }
+        menuButton.on('click', function () {
+            setMenuOpen(!$('body').hasClass('ha-menu-open'));
+            if ($('body').hasClass('ha-menu-open')) {
+                window.scrollTo(0, 0);
+            }
+        });
+        menu.on('click', 'a', function () {
+            if (mobileMenu.matches && !$(this).closest('tr.menuTree.level0').length && this.getAttribute('href') && !/^(#|javascript:)/i.test(this.getAttribute('href'))) {
+                setMenuOpen(false);
+            }
+        });
+        if (mobileMenu.addEventListener) {
+            mobileMenu.addEventListener('change', syncMobileMenu);
+        } else {
+            mobileMenu.addListener(syncMobileMenu);
+        }
+        syncMobileMenu();
+    }
+
     // Automatische Breite für HDR Input
     function resizeHeader() {
         // Match the full content width, including the 20px right-hand viewport gap.
@@ -95,7 +134,7 @@ jQuery(document).ready(function ($) {
             ? Math.max(0, document.documentElement.clientWidth - 20)
             : ($('#content').length ? $('#content').outerWidth() : Math.max(0, $(window).width() - 340));
         $('#hdr').css({width: Math.max(0, baseWidth) + 'px'});
-        $('.maininput').css({width: ($('#hdr').width() - $('.maininputPopupLink').outerWidth() - 4) + 'px'});
+        $('.maininput').css({width: Math.max(0, $('#hdr').width() - $('.maininputPopupLink').outerWidth() - 4 - (mobileMenu.matches && menuButton.is(':visible') && menuButton.parent().is('#hdr') ? menuButton.outerWidth(true) + 4 : 0)) + 'px'});
     }
     resizeHeader();
     $(window).resize(resizeHeader);
