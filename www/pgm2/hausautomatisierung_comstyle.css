@@ -370,7 +370,7 @@ svg:not([fill]):not(.jssvg) { fill: #676f7a; }
   outline-offset: 1px;
 }
 
-// Mobile base layout; desktop rules remain unchanged.
+/* Mobile base layout; desktop rules remain unchanged. */
 @media (max-width: 798px) {
     body.ha-has-header:not(.dashboard_fullsize) {
         padding-top: 50px;
@@ -399,7 +399,7 @@ svg:not([fill]):not(.jssvg) { fill: #676f7a; }
     }
 }
 
-// Keep navigation accessible in the normal flow until the mobile menu is added.
+/* Keep navigation accessible in the normal flow until the mobile menu is added. */
 @media (max-width: 798px) {
     #menuScrollArea {
         width: auto;
