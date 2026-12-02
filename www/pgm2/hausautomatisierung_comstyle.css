@@ -369,3 +369,56 @@ svg:not([fill]):not(.jssvg) { fill: #676f7a; }
   outline: 1px solid #e56524;
   outline-offset: 1px;
 }
+
+// Mobile base layout; desktop rules remain unchanged.
+@media (max-width: 798px) {
+    body.ha-has-header:not(.dashboard_fullsize) {
+        padding-top: 50px;
+    }
+
+    #content, #right {
+        position: relative;
+        top: auto !important;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        width: auto;
+        min-width: 0;
+        margin: 0 10px 20px;
+        box-sizing: border-box;
+    }
+
+    #hdr {
+        left: 10px;
+        right: 10px;
+    }
+
+    #logo {
+        position: relative;
+        margin: 10px auto;
+    }
+}
+
+// Keep navigation accessible in the normal flow until the mobile menu is added.
+@media (max-width: 798px) {
+    #menuScrollArea {
+        width: auto;
+        height: auto;
+        overflow: visible;
+    }
+
+    #menu {
+        width: auto;
+        margin: 0 10px 10px;
+    }
+
+    #menu table.room tr.sel td a:after {
+        display: none;
+    }
+}
+
+@media (max-width: 798px) {
+    #right {
+        right: auto !important;
+    }
+}

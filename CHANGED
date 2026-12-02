@@ -1,4 +1,9 @@
 FHEM haus-automatisierung.com custom theme last changes:
+2026-12-02 - 2.20.0-dev10
+- Mobiles Grundlayout bis 798px: Navigation im Seitenfluss, Inhaltsbereich und Eingabeleiste auf verfuegbare Breite angepasst
+- Viewport-Metadaten bei Bedarf ergaenzt; Browser-Zoom bleibt moeglich
+- Desktop-Layout und Tabellenregeln unveraendert; CSS und SCSS synchron
+
 2026-11-16 - 2.20.0-dev9
 - Attribut-Hilfe #devSpecHelp: feste 985px-Grenze entfernt, volle Inhaltsbreite
 - Border-Box und Umbruch langer Textteile ergaenzt; Readings unveraendert

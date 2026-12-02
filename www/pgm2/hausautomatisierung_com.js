@@ -19,7 +19,13 @@ function getClock() {
 
 jQuery(document).ready(function ($) {
 
-    var themeVersion = '2.20.0-dev9';
+    var themeVersion = '2.20.0-dev10';
+
+    // Use the device viewport without disabling browser zoom.
+    if (!$('meta[name="viewport"]').length) {
+        $('head').append('<meta name="viewport" content="width=device-width, initial-scale=1">');
+    }
+    $('body').toggleClass('ha-has-header', $('#hdr .maininput').length > 0);
 
     // attr WEB hiddenroom input -> Ansicht anpassen
     if ($('#hdr .maininput').length == 0) {
@@ -85,7 +91,9 @@ jQuery(document).ready(function ($) {
     // Automatische Breite für HDR Input
     function resizeHeader() {
         // Match the full content width, including the 20px right-hand viewport gap.
-        var baseWidth = $('#content').length ? $('#content').outerWidth() : Math.max(0, $(window).width() - 340);
+        var baseWidth = window.matchMedia('(max-width: 798px)').matches
+            ? Math.max(0, document.documentElement.clientWidth - 20)
+            : ($('#content').length ? $('#content').outerWidth() : Math.max(0, $(window).width() - 340));
         $('#hdr').css({width: Math.max(0, baseWidth) + 'px'});
         $('.maininput').css({width: ($('#hdr').width() - $('.maininputPopupLink').outerWidth() - 4) + 'px'});
     }

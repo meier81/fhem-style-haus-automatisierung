@@ -143,3 +143,20 @@
         cursor: pointer;
     }
 }
+// Keep navigation accessible in the normal flow until the mobile menu is added.
+@media (max-width: 798px) {
+    #menuScrollArea {
+        width: auto;
+        height: auto;
+        overflow: visible;
+    }
+
+    #menu {
+        width: auto;
+        margin: 0 10px 10px;
+    }
+
+    #menu table.room tr.sel td a:after {
+        display: none;
+    }
+}
