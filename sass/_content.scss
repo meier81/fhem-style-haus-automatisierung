@@ -683,3 +683,13 @@
         overflow-x: auto;
     }
 }
+
+// Preserve full-width room tables; the content container handles overflow.
+
+@media (max-width: 798px) and (orientation: landscape) {
+    #content > table.roomoverview:not(.internals):not(.attributes):not(.readings):not(.assoc) {
+        display: table;
+        width: 100%;
+        max-width: none;
+    }
+}

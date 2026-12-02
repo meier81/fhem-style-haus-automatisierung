@@ -1,4 +1,9 @@
 FHEM haus-automatisierung.com custom theme last changes:
+2026-12-02 - 2.20.0-dev14
+- Mobile Raumuebersicht im Querformat wieder als Tabelle mit voller Breite
+- Horizontaler Scrollbereich bleibt im Inhaltscontainer erhalten; Hochformat und Desktop unveraendert
+- CSS und SCSS synchron
+
 2026-12-02 - 2.20.0-dev13
 - Mobile Inhaltsbreite begrenzt; breite Tabellen und Formularbereiche lokal scrollbar
 - Lange Tabellenwerte und vorformatierte Beispiele mit mobilem Umbruch
