@@ -1,4 +1,9 @@
 FHEM haus-automatisierung.com custom theme last changes:
+2026-12-02 - 2.20.0-dev12
+- Logo-Hintergrund um 20px nach unten verschoben, Logobereich entsprechend vergroessert
+- Desktop-Menueabstand angepasst; Versionsnummer und Uhrzeit bleiben unveraendert positioniert
+- Mobile Navigation unveraendert; CSS und SCSS synchron
+
 2026-12-02 - 2.20.0-dev11
 - Mobiles Hamburger-Menue bis 798px, standardmaessig geschlossen
 - Bestehende Raumgruppen bleiben bedienbar; Desktop-Navigation unveraendert

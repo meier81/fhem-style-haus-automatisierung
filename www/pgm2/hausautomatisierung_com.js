@@ -19,7 +19,7 @@ function getClock() {
 
 jQuery(document).ready(function ($) {
 
-    var themeVersion = '2.20.0-dev11';
+    var themeVersion = '2.20.0-dev12';
 
     // Use the device viewport without disabling browser zoom.
     if (!$('meta[name="viewport"]').length) {
