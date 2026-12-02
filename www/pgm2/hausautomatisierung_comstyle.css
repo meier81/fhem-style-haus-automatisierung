@@ -509,3 +509,25 @@ svg:not([fill]):not(.jssvg) { fill: #676f7a; }
         max-width: none;
     }
 }
+
+/* Keep room device names and states readable in portrait orientation. */
+
+@media (max-width: 798px) and (orientation: portrait) {
+    body.ha-room-view #content > table.roomoverview {
+        display: table;
+        width: 100%;
+        max-width: none;
+        table-layout: auto;
+    }
+
+    body.ha-room-view #content .roomoverview td.first-table-column,
+    body.ha-room-view #content .roomoverview td.first-table-column + td {
+        white-space: nowrap;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
+    body.ha-room-view #content .roomoverview td.first-table-column {
+        min-width: 120px;
+    }
+}

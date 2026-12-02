@@ -19,7 +19,10 @@ function getClock() {
 
 jQuery(document).ready(function ($) {
 
-    var themeVersion = '2.20.0-dev14';
+    var themeVersion = '2.20.0-dev15';
+
+    var pageParams = new URLSearchParams(window.location.search);
+    $('body').toggleClass('ha-room-view', pageParams.has('room') && !pageParams.has('detail'));
 
     // Use the device viewport without disabling browser zoom.
     if (!$('meta[name="viewport"]').length) {
