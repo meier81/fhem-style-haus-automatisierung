@@ -637,3 +637,49 @@
         }
     }
 }
+
+// Mobile content width and local scrolling.
+
+@media (max-width: 798px) {
+    body:not(.dashboard_fullsize) #content {
+        display: flow-root;
+        max-width: calc(100% - 20px);
+        min-width: 0;
+        overflow-wrap: anywhere;
+        overflow-x: auto;
+    }
+
+    #content .makeTable,
+    #content .makeSelect {
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        overflow-x: auto;
+    }
+
+    #content > table:not(.internals):not(.attributes):not(.readings):not(.assoc) {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    #content table.internals td,
+    #content table.attributes td,
+    #content table.readings td,
+    #content table.assoc td {
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    #content table .ex {
+        max-width: 100%;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    #content > pre {
+        box-sizing: border-box;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
