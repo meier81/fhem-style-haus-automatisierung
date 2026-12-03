@@ -19,7 +19,7 @@ function getClock() {
 
 jQuery(document).ready(function ($) {
 
-    var themeVersion = '2.20.0-dev15';
+    var themeVersion = '2.20.0-dev16';
 
     var pageParams = new URLSearchParams(window.location.search);
     $('body').toggleClass('ha-room-view', pageParams.has('room') && !pageParams.has('detail'));
@@ -156,6 +156,26 @@ jQuery(document).ready(function ($) {
         // don't hide anything
     } else {
         $('div.devType:contains("-hidden")').parent('td').hide();
+    }
+
+    // Align device-name columns across room groups in mobile portrait only.
+    var portraitRoom = window.matchMedia('(max-width: 798px) and (orientation: portrait)');
+    function alignRoomColumns() {
+        var content = document.getElementById('content');
+        if (!content || !$('body').hasClass('ha-room-view')) return;
+        content.style.removeProperty('--ha-room-name-width');
+        if (!portraitRoom.matches) return;
+        var cells = $(content).find('.roomoverview td.first-table-column:visible');
+        var width = 0;
+        cells.each(function () {
+            width = Math.max(width, this.getBoundingClientRect().width);
+        });
+        if (width > 0) content.style.setProperty('--ha-room-name-width', Math.ceil(width) + 'px');
+    }
+    alignRoomColumns();
+    $(window).on('load resize', alignRoomColumns);
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(alignRoomColumns);
     }
 
     // DevToolTips

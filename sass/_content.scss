@@ -712,6 +712,9 @@
     }
 
     body.ha-room-view #content .roomoverview td.first-table-column {
-        min-width: 120px;
+        box-sizing: border-box;
+        width: var(--ha-room-name-width, 25%);
+        min-width: var(--ha-room-name-width, 120px);
+        max-width: var(--ha-room-name-width, none);
     }
 }
